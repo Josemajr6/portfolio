@@ -1,48 +1,19 @@
-"use client";
-import { useEffect } from "react";
+import type { Metadata } from "next";
+import HomeView from "@/components/pages/HomeView";
+import { HOME_DESCRIPTION, HOME_TITLE, jsonLdScript, pageMetadata, personJsonLd } from "@/lib/seo";
 
-import SkipLink from "@/components/layout/SkipLink";
-import SiteHeader from "@/components/layout/SiteHeader";
-import SiteFooter from "@/components/layout/SiteFooter";
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Experience from "@/components/sections/Experience";
-import FeaturedProjects from "@/components/sections/FeaturedProjects";
-import TechStack from "@/components/sections/TechStack";
-import Certifications from "@/components/sections/Certifications";
-import Contact from "@/components/sections/Contact";
+export const metadata: Metadata = pageMetadata({
+  path: "/",
+  title: HOME_TITLE,
+  absoluteTitle: true,
+  description: HOME_DESCRIPTION,
+});
 
-export default function Home() {
-  // --- RESTAURACIÓN DE SCROLL al volver de la ficha de un proyecto ---
-  useEffect(() => {
-    let savedPos: string | null = null;
-    try {
-      savedPos = sessionStorage.getItem("portfolioScrollPos");
-      sessionStorage.removeItem("portfolioScrollPos");
-    } catch {}
-    if (savedPos) {
-      setTimeout(() => {
-        window.scrollTo({ top: parseInt(savedPos), behavior: "instant" });
-      }, 50);
-    }
-  }, []);
-
+export default function Page() {
   return (
-    <div className="relative min-h-screen overflow-x-clip">
-      <SkipLink />
-      <SiteHeader />
-
-      <main id="main" tabIndex={-1} className="focus:outline-none">
-        <Hero />
-        <FeaturedProjects />
-        <About />
-        <Experience />
-        <TechStack />
-        <Certifications />
-        <Contact />
-      </main>
-
-      <SiteFooter />
-    </div>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(personJsonLd)} />
+      <HomeView />
+    </>
   );
 }

@@ -269,7 +269,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
       let detectedLang: Language = "es";
       if (savedLang === "es" || savedLang === "en") {
         detectedLang = savedLang;
-      } else {
+      } else if (!/bot|crawl|spider/i.test(navigator.userAgent)) {
+        // Los rastreadores navegan en inglés: se quedan con el español que ya sirve el
+        // servidor, para que el texto indexado coincida con el título y la descripción
         const browserLang = navigator.language || (navigator as { userLanguage?: string }).userLanguage || "es";
         detectedLang = browserLang.toLowerCase().startsWith("es") ? "es" : "en";
       }

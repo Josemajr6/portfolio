@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 // Configuración de fuentes
 const inter = Inter({
@@ -24,109 +25,26 @@ const bricolage = Bricolage_Grotesque({
   display: "swap",
 });
 
-// --- SEO PROFESIONAL ---
-// Define aquí tu URL real cuando la tengas (ej: https://josemajr6.dev)
-// Si no la tienes aún, usa la de Vercel, pero cámbiala antes de producción.
-const DOMAIN = "https://josemajr6.me";
-
 export const viewport: Viewport = {
   themeColor: "#13213f", // Coincide con --navy
   colorScheme: "dark",
 };
 
+// Valores comunes a toda la web. El título, la descripción, el canonical y las imágenes para
+// redes los pone cada página con pageMetadata(): un canonical aquí lo heredarían todas
 export const metadata: Metadata = {
-  metadataBase: new URL(DOMAIN),
-  title: {
-    default: "José Manuel Jiménez | Desarrollador Full Stack · Sevilla",
-    template: "%s | José Manuel Jiménez",
-  },
-  description:
-    "Portfolio de José Manuel Jiménez Rodríguez (josemajr6), desarrollador Full Stack de Sevilla especializado en Spring Boot, Angular, Laravel y desarrollo móvil. Proyectos reales y experiencia profesional.",
-  applicationName: "José Manuel Jiménez Portfolio",
-  authors: [
-    { name: "José Manuel Jiménez Rodríguez", url: "https://github.com/josemajr6" },
-    { name: "josemajr6", url: DOMAIN },
-  ],
-  generator: "Next.js",
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
+  description: HOME_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: "José Manuel Jiménez Rodríguez", url: SITE_URL }],
   creator: "José Manuel Jiménez Rodríguez",
-  publisher: "José Manuel Jiménez Rodríguez",
-  keywords: [
-    // Nombre completo — señal de identidad principal
-    "Jose Manuel Jimenez",
-    "José Manuel Jiménez",
-    "José Manuel Jiménez Rodríguez",
-    "josemajr6",
-    "josemajr portfolio",
-    "josemajr6 portfolio",
-    "josemajr6 proyectos",
-    "jose manuel dev",
-    // Localización
-    "desarrollador Sevilla",
-    "desarrollador Arahal",
-    "programador Sevilla",
-    "full stack Sevilla",
-    "developer Spain Sevilla",
-    // Stack real
-    "desarrollador Spring Boot",
-    "desarrollador Angular",
-    "desarrollador Laravel",
-    "desarrollador Full Stack Junior",
-    "Desarrollador DAM",
-    "Desarrollo Aplicaciones Multiplataforma",
-    // Genéricas
-    "portfolio desarrollador web",
-    "programador web España",
-    "Backend Developer Junior",
-    "Desarrollador Junior España",
-    "Angular developer junior",
-    "Spring Boot developer",
-  ],
-  // Canonical URL
-  alternates: {
-    canonical: DOMAIN,
-  },
-  // Iconos
-  icons: {
-    icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.svg", type: "image/svg+xml" },
-    ],
-    apple: "/apple-touch-icon.png",
-  },
-  // Open Graph
-  openGraph: {
-    title: "José Manuel Jiménez | Desarrollador Full Stack · Sevilla",
-    description:
-      "Desarrollador Full Stack de Sevilla. Spring Boot, Angular, Laravel y desarrollo móvil. Portfolio con proyectos reales y experiencia profesional.",
-    url: DOMAIN,
-    siteName: "José Manuel Jiménez Portfolio",
-    locale: "es_ES",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "José Manuel Jiménez — Desarrollador Full Stack Sevilla",
-      },
-    ],
-  },
-  // Twitter
-  twitter: {
-    card: "summary_large_image",
-    title: "José Manuel Jiménez | Desarrollador Full Stack · Sevilla",
-    description: "Portfolio de José Manuel Jiménez Rodríguez. Proyectos reales con Spring Boot, Angular y Laravel.",
-    creator: "@josemajr6",
-  },
-  // Robots
   robots: {
     index: true,
     follow: true,
-    nocache: false,
     googleBot: {
       index: true,
       follow: true,
-      noimageindex: false,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -137,47 +55,8 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "José Manuel Jiménez Rodríguez",
-    alternateName: ["josemajr6", "Jose Manuel Jimenez", "Josema Jiménez"],
-    url: "https://josemajr6.me",
-    sameAs: [
-      "https://github.com/josemajr6",
-      "https://linkedin.com/in/josemajr6",
-    ],
-    jobTitle: "Desarrollador Full Stack",
-    alumniOf: [
-      { "@type": "EducationalOrganization", name: "IES Francisco Rodríguez Marín" },
-      { "@type": "EducationalOrganization", name: "IES La Campiña" },
-    ],
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Sevilla",
-      addressCountry: "ES",
-    },
-    knowsAbout: [
-      "Spring Boot",
-      "Angular",
-      "Laravel",
-      "PostgreSQL",
-      "Java",
-      "TypeScript",
-      "WordPress",
-      "SEO",
-      "Desarrollo Full Stack",
-    ],
-  };
-
   return (
     <html lang="es" className="dark" suppressHydrationWarning>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} ${bricolage.variable} font-sans antialiased`}
         suppressHydrationWarning
