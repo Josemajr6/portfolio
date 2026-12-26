@@ -39,6 +39,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: "José Manuel Jiménez Rodríguez", url: SITE_URL }],
   creator: "José Manuel Jiménez Rodríguez",
+  // Google Search Console: si se quita, se pierde la verificación
+  verification: { google: "CUM3n54vz8nuB6SYt-6YMiqN-Cz7ajyrEpNOgCGqieg" },
   robots: {
     index: true,
     follow: true,
